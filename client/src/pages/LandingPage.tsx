@@ -54,10 +54,10 @@ export const LandingPage: React.FC = () => {
               <ArrowRight className="w-4 h-4 ml-1" />
             </Link>
             <Link
-              to="/login"
+              to="/dashboard"
               className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl bg-white hover:bg-[#F8F5F2] text-[#25211F] text-base font-semibold border border-[#E8DED8] transition-colors shadow-soft-sm"
             >
-              <span>Sign In to Dashboard</span>
+              <span>Open Dashboard</span>
             </Link>
           </div>
 
@@ -256,10 +256,10 @@ export const LandingPage: React.FC = () => {
               <ArrowRight className="w-4 h-4 ml-1" />
             </Link>
             <Link
-              to="/login"
+              to="/dashboard"
               className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-xl bg-white hover:bg-[#FFFDFB] text-[#25211F] font-semibold border border-[#E8DED8]"
             >
-              <span>Sign In to Account</span>
+              <span>Open Dashboard</span>
             </Link>
           </div>
         </div>

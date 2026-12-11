@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import { api, QuizItem } from '../services/api';
 import { WeakAreasWidget, TopicItem } from '../components/WeakAreasWidget';
 import { 
@@ -21,7 +20,6 @@ import {
 } from 'lucide-react';
 
 export const DashboardPage: React.FC = () => {
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [quizzes, setQuizzes] = useState<QuizItem[]>([]);
@@ -86,7 +84,7 @@ export const DashboardPage: React.FC = () => {
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-2 border-b border-[#E8DED8]">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#25211F]">
-            Welcome back, {user?.name || 'Student'}! 👋
+            Welcome back! 👋
           </h1>
           <p className="text-sm text-[#756C67] mt-1">
             Track your progress, practice your documents, and conquer your weak topics.

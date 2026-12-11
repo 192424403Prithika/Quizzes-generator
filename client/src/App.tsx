@@ -1,13 +1,10 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 
 // Pages
 import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { UploadPage } from './pages/UploadPage';
 import { PreviewPage } from './pages/PreviewPage';
@@ -17,25 +14,6 @@ import { ReviewPage } from './pages/ReviewPage';
 import { PerformancePage } from './pages/PerformancePage';
 import { HistoryPage } from './pages/HistoryPage';
 import { DocumentDebugPage } from './pages/DocumentDebugPage';
-
-const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
-  const { user, loading } = useAuth();
-  const location = useLocation();
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FFFDFB]">
-        <div className="w-8 h-8 rounded-full border-2 border-[#C65D32] border-t-transparent animate-spin" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  return children;
-};
 
 const AppRoutes: React.FC = () => {
   const location = useLocation();
@@ -48,82 +26,15 @@ const AppRoutes: React.FC = () => {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-
-          {/* Protected Routes */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <DashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/upload"
-            element={
-              <ProtectedRoute>
-                <UploadPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/preview/:documentId"
-            element={
-              <ProtectedRoute>
-                <PreviewPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/debug/document/:documentId"
-            element={
-              <ProtectedRoute>
-                <DocumentDebugPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/quiz/:quizId"
-            element={
-              <ProtectedRoute>
-                <QuizTakePage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/quiz/:quizId/results"
-            element={
-              <ProtectedRoute>
-                <ResultsPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/quiz/:quizId/review"
-            element={
-              <ProtectedRoute>
-                <ReviewPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/performance"
-            element={
-              <ProtectedRoute>
-                <PerformancePage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/history"
-            element={
-              <ProtectedRoute>
-                <HistoryPage />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/upload" element={<UploadPage />} />
+          <Route path="/preview/:documentId" element={<PreviewPage />} />
+          <Route path="/debug/document/:documentId" element={<DocumentDebugPage />} />
+          <Route path="/quiz/:quizId" element={<QuizTakePage />} />
+          <Route path="/quiz/:quizId/results" element={<ResultsPage />} />
+          <Route path="/quiz/:quizId/review" element={<ReviewPage />} />
+          <Route path="/performance" element={<PerformancePage />} />
+          <Route path="/history" element={<HistoryPage />} />
 
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -137,9 +48,7 @@ const AppRoutes: React.FC = () => {
 export function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
