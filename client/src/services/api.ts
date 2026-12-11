@@ -1,8 +1,11 @@
 const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
-const normalizedOrigin = rawApiUrl
-  ? /^https?:\/\//i.test(rawApiUrl)
-    ? rawApiUrl
-    : `https://${rawApiUrl}`
+const withDomain = rawApiUrl && !rawApiUrl.includes('.') && !rawApiUrl.includes('localhost') && !rawApiUrl.includes(':')
+  ? `${rawApiUrl}.onrender.com`
+  : rawApiUrl;
+const normalizedOrigin = withDomain
+  ? /^https?:\/\//i.test(withDomain)
+    ? withDomain
+    : `https://${withDomain}`
   : '';
 const API_BASE = normalizedOrigin
   ? normalizedOrigin.endsWith('/api')
@@ -106,10 +109,17 @@ export async function request<T = any>(endpoint: string, options: RequestInit = 
     ...(options.headers || {}),
   };
 
-  const res = await fetch(`${API_BASE}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch (err: any) {
+    throw new Error(
+      `Unable to reach backend (${API_BASE}). If on Render Free Tier, wait ~30–60s for the backend to wake up and try again.`
+    );
+  }
 
   const data = await res.json().catch(() => ({}));
 

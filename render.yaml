@@ -28,4 +28,4 @@ services:
         fromService:
           type: web
           name: quizforge-api
-          property: host
+          envVarKey: RENDER_EXTERNAL_URL
