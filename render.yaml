@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: quizforge-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server && npm run build:server
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.1
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: quizforge-web
+    runtime: static
+    buildCommand: npm install --prefix client && npm run build:client
+    staticPublishPath: client/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.1
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: quizforge-api
+          property: host

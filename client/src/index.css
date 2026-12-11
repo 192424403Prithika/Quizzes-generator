@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --rust-primary: #C65D32;
+    --rust-dark: #9E4525;
+    --rust-soft: #E98A61;
+    --rust-light: #FDF1EB;
+    --bg-main: #FFFDFB;
+    --bg-card: #FFFFFF;
+    --text-primary: #25211F;
+    --text-secondary: #756C67;
+    --border: #E8DED8;
+  }
+
+  body {
+    background-color: #FFFDFB;
+    color: #25211F;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Custom smooth transitions and animations */
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDFB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8DED8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C65D32;
+}
